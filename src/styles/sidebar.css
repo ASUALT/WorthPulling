@@ -1,0 +1,144 @@
+.navigation_block {
+    display: flex;
+    flex-direction: column;
+
+    width: auto;
+    min-height: 100vh;
+
+    border-right: 1px solid var(--color-active);
+}
+
+.site_title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 30px 10px;
+    padding-bottom: 50px;
+}
+.site_title>b {
+    font-size: var(--font-size-16);
+    letter-spacing: 1px;
+    margin: 0 20px;
+}
+
+.sidebar_icon--logo {
+    display: inline-block;
+    background-color: var(--color-primary);
+
+    width: 30px;
+    height: 30px;
+
+    mask: center/contain no-repeat;
+    -webkit-mask: center/contain no-repeat;
+    mask-image: url(/icons/logo.svg);
+    -webkit-mask-image: url(/icons/logo.svg);
+}
+
+.nav_buttons { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.nav_button { 
+    display: flex;
+    align-items: center;
+
+    width: 90%;
+    height: var(--space-12);
+
+    padding: 0 20px;
+
+    font-size: var(--font-size-12);
+
+    border-radius: var(--border-radius-md);
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.nav_button:hover {
+    background-color: var(--color-hover);
+    color: var(--color-text);
+    border-radius: var(--border-radius-md);
+}
+
+.nav_button:focus-visible {
+    outline: 2px solid var(--color-active);
+    background-color: var(--color-hover);
+    color: var(--color-text);
+}
+
+.button_icon {
+    display: inline-block;    
+    
+    width: var(--icon-size-16);
+    height: var(--icon-size-16);
+    flex: 0 0 var(--icon-size-16);
+
+    margin-right: 15px;
+
+    background-color: currentColor;
+
+    mask: center/contain no-repeat;
+    -webkit-mask: center/contain no-repeat;
+}
+
+.button_icon--characters {
+    mask-image: url(/icons/characters.svg);
+    -webkit-mask-image: url(/icons/characters.svg);
+}
+
+.button_icon--search {
+    scale: 0.9;
+    mask-image: url(/icons/search.svg);
+    -webkit-mask-image: url(/icons/search.svg);
+}
+
+.button_icon--artifacts {
+    mask-image: url(/icons/artifacts.svg);
+    -webkit-mask-image: url(/icons/artifacts.svg);
+}
+
+.button_icon--weapons {
+    mask-image: url(/icons/weapons.svg);
+    -webkit-mask-image: url(/icons/weapons.svg);
+}
+
+.button_icon--analyze {
+    scale: 1.2;
+    mask-image: url(/icons/analyze.svg);
+    -webkit-mask-image: url(/icons/analyze.svg);
+}
+
+.button_icon--settings {
+    scale: 1.5;
+    mask-image: url(/icons/settings.svg);
+    -webkit-mask-image: url(/icons/settings.svg);
+}
+
+.button_icon--import {
+    scale: 1.2;
+    mask-image: url(/icons/import.svg);
+    -webkit-mask-image: url(/icons/import.svg);
+}
+
+.button_amount {
+    margin-left: auto;
+}
+
+
+
+.nav_block--footer { 
+    margin-top: auto;
+    margin-bottom: 20px;
+
+}
+
+.nav_block--text {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-12);
+}
