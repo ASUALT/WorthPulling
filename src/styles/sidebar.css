@@ -15,15 +15,26 @@
 
 .site_title {
     display: flex;
-    align-items: flex-end;
     justify-content: center;
-
-    padding: 30px 10px;
+    padding: 20px 0;
 }
-.site_title>b {
+.site_title>button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    width: 90%;
+    height: var(--space-12);
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.site_title b {
     font-size: var(--font-size-16);
     letter-spacing: 1px;
-    margin: 0 20px;
+    margin-left: 10px;
 }
 
 .sidebar_icon--logo {
@@ -64,16 +75,10 @@
         color var(--transition-fast);
 }
 
-.nav_button:hover {
+.nav_button:hover, .site_title>button:hover  {
     background-color: var(--color-hover);
     color: var(--color-text);
     border-radius: var(--border-radius-md);
-}
-
-.nav_button:focus-visible {
-    outline: 2px solid var(--color-active);
-    background-color: var(--color-hover);
-    color: var(--color-text);
 }
 
 .button_icon {
