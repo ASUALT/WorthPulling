@@ -5,7 +5,7 @@ import weaponsPage from "./pages/weapons.html?raw";
 import analysisPage from "./pages/analysis.html?raw";
 import settingsPage from "./pages/settings.html?raw";
 
-
+// Page loading
 const main = document.querySelector(".main_page_content");
 
 const views = {
@@ -28,3 +28,9 @@ document.querySelector(".navigation_block")
         main.innerHTML = views[button.dataset.view];
     } )
     
+// Active buttons
+document.querySelectorAll(".nav_button[data-view]")
+    .forEach((item) => {item.addEventListener("click", () => {
+        document.querySelector(".is_focused")?.classList.remove("is_focused");
+        item.classList.add("is_focused");
+    })})

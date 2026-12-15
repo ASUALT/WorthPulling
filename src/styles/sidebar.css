@@ -75,10 +75,25 @@
         color var(--transition-fast);
 }
 
-.nav_button:hover, .site_title>button:hover  {
+.nav_button.is_focused {
+    background-color: var(--color-active);
+    color: var(--color-primary);
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.nav_button:hover:not(.is_focused), 
+.site_title>button:hover:not(.is_focused)  {
     background-color: var(--color-hover);
     color: var(--color-text);
     border-radius: var(--border-radius-md);
+}
+
+.nav_button:active {
+    content: '';
+    background-color: var(--color-primary);
+    color: var(--color-hover);
 }
 
 .button_icon {

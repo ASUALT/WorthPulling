@@ -43,6 +43,7 @@
     --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.2);
     --transition-fast: 150ms ease;
     --transition-normal: 250ms ease;
+    --transition-long: 350ms ease;
 
     /* Sizes */
     --icon-size-12: 12px;
