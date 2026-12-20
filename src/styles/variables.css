@@ -46,7 +46,20 @@
     --transition-long: 350ms ease;
 
     /* Sizes */
-    --icon-size-12: 12px;
-    --icon-size-16: 16px;
-    --icon-size-24: 24px;
+    --icon-size-small: 12px;
+    --icon-size-normal: 16px;
+    --icon-size-big: 24px;
+    
+    --image-size-small: 96px;
+    --image-size-normal: 128px;
+    --image-size-big: 192px;
+
+    /* Element's color */
+    --element-pyro: #e38b66;
+    --element-hydro: #3f8bdd;
+    --element-anemo: #8bd9c7;
+    --element-electro: #b98bd9;
+    --element-dendro: #84d871;
+    --element-geo: #ddb460;
+    --element-cryo: #87e6eb;
 }

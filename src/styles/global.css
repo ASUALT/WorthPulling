@@ -23,6 +23,9 @@ body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
+
+    background: radial-gradient(ellipse at 80% 0%, rgba(83, 104, 135, .12), 
+                transparent 80rem), var(--color-bg);
 }
 
 button, input, select, textarea {
@@ -50,7 +53,30 @@ a {
 }
 
 .focus_visible:focus-visible {
-    outline: 2px solid var(--color-active);
+    outline: 2px solid var(--color-primary);
     background-color: var(--color-hover);
     color: var(--color-text);
+}
+
+input {
+    outline: 2px solid transparent;
+    background-color: var(--color-elevated);
+    border: none;
+    border-radius: var(--border-radius-sm);
+
+    color: var(--color-text);
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        outline-color var(--transition-fast);
+}
+
+input:hover {
+    background-color: var(--color-active);
+}
+
+input:focus {
+    background-color: var(--color-active);
+    outline-color: var(--color-primary);
 }
