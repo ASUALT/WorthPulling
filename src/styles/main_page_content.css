@@ -108,7 +108,7 @@
     position: relative;
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr);
-    grid-template-rows: 130px 64px;
+    grid-template-rows: 128px 64px;
     
     outline: 1px solid transparent;
     overflow: hidden;
@@ -156,7 +156,10 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-column: 1/-1;
     gap: var(--space-1);
+    background-color: var(--color-surface);
+    margin: 0 -5px -5px;
 
+    padding: 0 5px;
 }
 .equipment_slot {
     position: relative;
@@ -166,17 +169,15 @@
     background: var(--color-elevated);
 
     aspect-ratio: 1/1;
-    align-self: end;
+    align-self: center;
 }
 .character_talents {
     display: flex;
     gap: 20px;
 }
 .character_talents span {
-    background: var(--color-elevated);
     border-radius: 999px;
     width: 25px;
-    text-align: center;
 }
 .character_lvl {
     display: flex;
@@ -213,7 +214,7 @@
     
     z-index: 1;
     top: 20%;
-    left: 1.2%;
+    left: 1%;
     
     transition:
         background-color var(--transition-long),
