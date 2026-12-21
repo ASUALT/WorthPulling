@@ -1,49 +1,58 @@
 <section class="controls_block">
-    <button class="add_button focus_visible">+ Add weapon</button>
-    <input class="input_search" type="text" placeholder="Search...">
+    <div class="controls">
+        <button class="control_button focus_visible">
+            <span class="button_icon button_icon--plus" aria-hidden="true"></span> 
+            <p class="button_text">Add weapon</p> 
+        </button>
+        <button class="control_button focus_visible" type="button"  data-view="filters"> 
+            <span class="button_icon button_icon--filters" aria-hidden="true"></span> 
+            <p class="button_text">Filters</p>  
+        </button>
 
-    <article class="rarity_filters">
-        <div class="filter_item">
-            <span class="rarity">5</span>
-            <span class="icon icon--star" aria-hidden="true"></span>
-            <span class="amount">2</span>
-        </div>
-        <div class="filter_item">
-            <span class="rarity">4</span>
-            <span class="icon icon--star" aria-hidden="true"></span>
-            <span class="amount">2</span>
-        </div>
-        <div class="filter_item">
-            <span class="rarity">3</span>
-            <span class="icon icon--star" aria-hidden="true"></span>
-            <span class="amount">1</span>
-        </div>
-    </article>
-
-    <article class="weapon_type_filters">
-        <div class="filter_item">
-            <span class="icon icon--sword" aria-hidden="true"></span>
-            <span class="amount">1</span>
-        </div>
-        <div class="filter_item">
-            <span class="icon icon--claymore" aria-hidden="true"></span>
-            <span class="amount">1</span>
-        </div>
-        <div class="filter_item">
-            <span class="icon icon--catalyst" aria-hidden="true"></span>
-            <span class="amount">1</span>
-        </div>
-        <div class="filter_item">
-            <span class="icon icon--polearm" aria-hidden="true"></span>
-            <span class="amount">1</span>
-        </div>
-        <div class="filter_item">
-            <span class="icon icon--bow" aria-hidden="true"></span>
-            <span class="amount">1</span>
-        </div>
-    </article>
+        <input class="input_search" type="text" placeholder="Search...">
+    </div>
+    <div class="amount_of_characters"><span>Showing <span>33</span> weapons</span></div>
 </section>
 
 <section class="items_grid">
+
+    <article class="weapon_card focus_visible" tabindex="0" data-rarity="5">
+        <button class="favorite_button focus_visible" type="button" data-view="favorite"> 
+            <span class="button_icon button_icon--favorite" aria-hidden="true"></span> 
+        </button>
+
+        <img class="weapon_portret" src="/images/ActualSword.png" alt="Character icon">
+        <div class="weapon_info">
+            <span class="weapon_name">Name</span>
+            <span class="weapon_lvl">90/90</span>
+            <span class="weapon_refinement">R<span class="refinement_rank">2</span></span>
+        </div>
+
+        <div class="weapon_stats_block">
+            <div class="weapon_stat">
+                <span class="base_ATK">Base ATK</span>
+                <span class="base_ATK_value">674</span>
+            </div>
+            <div class="weapon_stat">
+                <span class="secondaty_stat">Crit DMG</span>
+                <span class="secondaty_stat_value">44.1%</span>
+            </div>
+            <div class="vielder_picker">
+                <input
+                    class="input_select_vielder"
+                    type="search"
+                    placeholder="Search character..."
+                    autocomplete="off"
+                    aria-expanded="false"
+                    aria-controls="character-options">
+                <ul id="character-options" role="listbox" hidden></ul>
+            </div>
+        </div>
+
+        <button class="delete_button focus_visible" type="button"  data-view="delete"> 
+            <span class="button_icon button_icon--delete" aria-hidden="true"></span> 
+        </button>
+    </article>
+
 
 </section>

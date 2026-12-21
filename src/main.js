@@ -31,7 +31,7 @@ document.querySelector(".navigation_block")
             case "artifacts": load_artifact_card();
                 brake;
             case "weapons": load_weapons_card();
-                brake;
+                break;
         }
     } )
     
@@ -49,7 +49,7 @@ function load_character_card(){
 
     const character_card = (element) =>
     `<article class="character_card focus_visible" tabindex="0" data-element="${element}">
-        <button class="character_favorite focus_visible" type="button"  data-view="favorite"> 
+        <button class="favorite_button focus_visible" type="button"  data-view="favorite"> 
             <span class="button_icon button_icon--favorite" aria-hidden="true"></span> 
         </button>
 
@@ -103,11 +103,47 @@ function load_artifact_card(){
 function load_weapons_card(){
     const items_container = document.querySelector(".items_grid");
 
-    const character_card = 
-    `<article class="item_card">
-        <img src="/images/weapon.png" alt="Character icon">
-        <span class="item_name">Name</span>
+    const weapon_card = (rarity, index) =>
+    `<article class="weapon_card focus_visible" tabindex="0" data-rarity="${rarity}">
+        <button class="favorite_button focus_visible" type="button" data-view="favorite"> 
+            <span class="button_icon button_icon--favorite" aria-hidden="true"></span> 
+        </button>
+
+        <img class="weapon_portret" src="/images/ActualSword.png" alt="Character icon">
+        <div class="weapon_info">
+            <span class="weapon_name">Name</span>
+            <span class="weapon_lvl">90/90</span>
+            <span class="weapon_refinement">R<span class="refinement_rank">2</span></span>
+        </div>
+
+        <div class="weapon_stats_block">
+            <div class="weapon_stat">
+                <span class="base_ATK">Base ATK</span>
+                <span class="base_ATK_value">674</span>
+            </div>
+            <div class="weapon_stat">
+                <span class="secondaty_stat">Crit DMG</span>
+                <span class="secondaty_stat_value">44.1%</span>
+            </div>
+            <div class="vielder_picker">
+                <input
+                    class="input_select_vielder"
+                    type="search"
+                    placeholder="Search character..."
+                    autocomplete="off"
+                    aria-expanded="false"
+                    aria-controls="character-options-${index}">
+                <ul id="character-options-${index}" role="listbox" hidden></ul>
+            </div>
+        </div>
+
+        <button class="delete_button focus_visible" type="button"  data-view="delete"> 
+            <span class="button_icon button_icon--delete" aria-hidden="true"></span> 
+        </button>
     </article>`;
 
-    items_container.innerHTML = character_card.repeat(5);
+    items_container.innerHTML = Array.from({ length: 20 }, (_, index) => {
+        const rarity = Math.floor(Math.random() * 5) + 1;
+        return weapon_card(rarity, index);
+    }).join("");
 }

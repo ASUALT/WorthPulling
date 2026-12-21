@@ -187,25 +187,27 @@
     position: relative;
     font-size: var(--font-size-12);
 }
-.character_favorite {
+.favorite_button {
     position: absolute;
     
     z-index: 1;
-    top: 3%;
-    left: 1%;
+    top: 10px;
+    left: 5px;
     
     transition:
         background-color var(--transition-long),
         color var(--transition-long),
         scale var(--transition-fast);
 }
-.character_favorite:hover {
+.favorite_button:hover {
     color: var(--color-primary);
 }
-.character_card:hover {
+.character_card:hover,
+.weapon_card:hover {
     outline: 2px solid var(--color-active);
 }
-.character_card:active:not(:has(.character_favorite:active, .delete_button:active)) {
+.character_card:active:not(:has(.favorite_button:active, .delete_button:active)),
+.weapon_card:active:not(:has(.favorite_button:active, .delete_button:active, .vielder_picker:active)) {
     outline: 2px solid var(--color-primary);
 }
 
@@ -213,8 +215,8 @@
     position: absolute;
     
     z-index: 1;
-    top: 20%;
-    left: 1%;
+    top: 50px;
+    left: 5px;
     
     transition:
         background-color var(--transition-long),
@@ -224,9 +226,121 @@
 .delete_button:hover {
     color: var(--color-danger);
 }
-.character_favorite:active,
+.favorite_button:active,
 .delete_button:active {
     scale: 1.2;
+}
+
+
+/* Weapon card */
+.weapon_card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-rows: 128px 107px;
+ 
+    outline: 1px solid transparent;
+    overflow: hidden;
+    padding: 5px;
+
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-surface);
+    background-image: radial-gradient(
+        ellipse at 80% 90%, 
+        color-mix(in srgb, var(--weapon-glow) 30%, transparent) 0%,
+        transparent 60%);
+
+    transition: outline var(--transition-fast);
+}
+.weapon_card[data-rarity="5"]  { --weapon-glow: #ffb71d; }
+.weapon_card[data-rarity="4"]  { --weapon-glow: #9047ea; }
+.weapon_card[data-rarity="3"]  { --weapon-glow: #2688ff; }
+.weapon_card[data-rarity="2"]  { --weapon-glow: #5ee23d; }
+.weapon_card[data-rarity="1"]  { --weapon-glow: #b6b6b6; }
+
+.weapon_portret {
+    grid-row: 1;
+    grid-column: 1;
+    object-fit: cover;
+    width: var(--image-size-normal);
+}
+.weapon_info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--space-2);
+}
+.weapon_name {
+    align-self: center;
+    background: var(--color-elevated);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+    width: 100%;
+    margin-top: 4px;
+}
+.weapon_stats_block {
+    grid-column: 1/-1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background-color: var(--color-surface);
+    margin: 0 -5px -5px;
+
+    padding: 0 5px;
+    padding-top: 5px;
+}
+.weapon_stat {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+}
+.input_select_vielder {
+    width: 100%;
+    height: 48px;
+    min-width: 0;
+    padding: 0 var(--space-3);
+}
+.vielder_picker {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 100%;
+    min-width: 0;
+}
+.vielder_picker:focus-within {
+    z-index: 2;
+}
+.vielder_picker [role="listbox"] {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + var(--space-1));
+    left: 0;
+    z-index: 1;
+    max-height: 160px;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--space-1);
+    list-style: none;
+    background-color: var(--color-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-panel);
+}
+.vielder_picker [role="listbox"][hidden] {
+    display: none;
+}
+.vielder_picker [role="option"] {
+    overflow: hidden;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--border-radius-sm);
+    color: var(--color-text);
+    cursor: pointer;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vielder_picker [role="option"]:hover,
+.vielder_picker [role="option"][aria-selected="true"],
+.vielder_picker [role="option"]:focus-visible {
+    background-color: var(--color-active);
+    color: var(--color-text);
 }
 
 
