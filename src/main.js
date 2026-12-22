@@ -19,15 +19,22 @@ const views = {
 
 main.innerHTML = mainPage;
 
+// specific page loading
+let cur_active_btn = null;
+let prev_active_btn = null;
 document.querySelector(".navigation_block")
     .addEventListener("click", (event) => {
         const button = event.target.closest("button[data-view]");
         if (!button || !views[button.dataset.view]) return;
 
+        prev_active_btn = cur_active_btn;
+        cur_active_btn = button;
+        if(cur_active_btn == prev_active_btn) return;
+
         main.innerHTML = views[button.dataset.view];
         switch(button.dataset.view){
             case "characters": load_character_card();
-                brake;
+                break;
             case "artifacts": load_artifact_card();
                 break;
             case "weapons": load_weapons_card();
@@ -36,9 +43,14 @@ document.querySelector(".navigation_block")
     } )
     
 // Active buttons
-document.querySelectorAll(".nav_button[data-view]")
+document.querySelectorAll("[data-view]")
     .forEach((item) => {item.addEventListener("click", () => {
         if (item.classList.contains(".is_focused")) return;
+        if (item.dataset.view == "mainpage") {
+            document.querySelector(".is_focused")?.classList.remove("is_focused");
+            return;
+        }
+
         document.querySelector(".is_focused")?.classList.remove("is_focused");
         item.classList.add("is_focused");
     })})
