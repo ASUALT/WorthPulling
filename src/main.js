@@ -29,7 +29,7 @@ document.querySelector(".navigation_block")
             case "characters": load_character_card();
                 brake;
             case "artifacts": load_artifact_card();
-                brake;
+                break;
             case "weapons": load_weapons_card();
                 break;
         }
@@ -48,15 +48,15 @@ function load_character_card(){
     const elements = ["pyro", "hydro", "anemo", "electro", "dendro", "geo", "cryo"];
 
     const character_card = (element) =>
-    `<article class="character_card focus_visible" tabindex="0" data-element="${element}">
+    `<article class="item_card character_card focus_visible" tabindex="0" data-element="${element}">
         <button class="favorite_button focus_visible" type="button"  data-view="favorite"> 
             <span class="button_icon button_icon--favorite" aria-hidden="true"></span> 
         </button>
 
-        <img class="character_portret" src="/images/ActualCharacter.png" alt="Character icon">
-        <div class="character_info">
-            <span class="character_name">Name</span>
-            <span class="character_lvl">90/90</span>
+        <span class="item_portret character_portret item_portret--character" aria-hidden="true"></span> 
+        <div class="item_info">
+            <span class="item_name">Name</span>
+            <span class="item_lvl">90/90</span>
             <span class="character_contelation">C0</span>
 
             <div class="character_talents" aria-label="Talents: 9, 9, 9">
@@ -90,29 +90,73 @@ function load_character_card(){
 
 function load_artifact_card(){
     const items_container = document.querySelector(".items_grid");
+    const artifact_types = ["flower", "feather", "clock", "goblet", "crown"];
 
-    const character_card = 
-    `<article class="item_card">
-        <img src="/images/artifact.png" alt="Character icon">
-        <span class="item_name">Name</span>
-    </article>`;
-
-    items_container.innerHTML = character_card.repeat(10);
-}
-
-function load_weapons_card(){
-    const items_container = document.querySelector(".items_grid");
-
-    const weapon_card = (rarity, index) =>
-    `<article class="weapon_card focus_visible" tabindex="0" data-rarity="${rarity}">
+    const artifact_card = (rarity, type, index) =>
+    `<article class="item_card artifact_card focus_visible" tabindex="0" data-rarity="${rarity}">
         <button class="favorite_button focus_visible" type="button" data-view="favorite"> 
             <span class="button_icon button_icon--favorite" aria-hidden="true"></span> 
         </button>
 
-        <img class="weapon_portret" src="/images/ActualSword.png" alt="Character icon">
-        <div class="weapon_info">
-            <span class="weapon_name">Name</span>
-            <span class="weapon_lvl">90/90</span>
+        <span class="item_portret artifact_portret item_portret--${type}" aria-hidden="true"></span> 
+        <div class="item_info">
+            <span class="item_name">Name</span>
+            <span class="item_lvl">20</span>
+            <span class="artifact_main_stat">HP <span class="artifact_main_stat--value">4780</span></span>
+        </div>
+
+        <div class="artifact_substats_block">
+            <div class="artifact_substat_names">
+                <span>ATK%</span>
+                <span>DEF%</span>
+                <span>Crit Rate</span>
+                <span>ATK</span>
+            </div>
+            <div class="artifact_substat_values">
+                <span>4.2%</span>
+                <span>4.2%</span>
+                <span>9.3%</span>
+                <span>18</span>
+            </div>
+        </div>
+
+        <div class="vielder_picker">
+            <input
+                class="input_select_vielder"
+                type="search"
+                placeholder="Search character..."
+                autocomplete="off"
+                aria-expanded="false"
+                aria-controls="artifact-character-options-${index}">
+            <ul id="artifact-character-options-${index}" role="listbox" hidden></ul>
+        </div>
+
+        <button class="delete_button focus_visible" type="button"  data-view="delete"> 
+            <span class="button_icon button_icon--delete" aria-hidden="true"></span> 
+        </button>
+    </article>`;
+
+    items_container.innerHTML = Array.from({ length: 20 }, (_, index) => {
+        const rarity = Math.floor(Math.random() * 5) + 1;
+        const type = artifact_types[Math.floor(Math.random() * artifact_types.length)];
+        return artifact_card(rarity, type, index);
+    }).join("");
+}
+
+function load_weapons_card(){
+    const items_container = document.querySelector(".items_grid");
+    const weapon_types = ["sword", "claymore", "bow", "polearm", "catalyst"];
+
+    const weapon_card = (rarity, type, index) =>
+    `<article class="item_card weapon_card focus_visible" tabindex="0" data-rarity="${rarity}">
+        <button class="favorite_button focus_visible" type="button" data-view="favorite"> 
+            <span class="button_icon button_icon--favorite" aria-hidden="true"></span> 
+        </button>
+
+        <span class="item_portret weapon_portret item_portret--${type}" aria-hidden="true"></span> 
+        <div class="item_info">
+            <span class="item_name">Name</span>
+            <span class="item_lvl">90/90</span>
             <span class="weapon_refinement">R<span class="refinement_rank">2</span></span>
         </div>
 
@@ -144,6 +188,7 @@ function load_weapons_card(){
 
     items_container.innerHTML = Array.from({ length: 20 }, (_, index) => {
         const rarity = Math.floor(Math.random() * 5) + 1;
-        return weapon_card(rarity, index);
+        const type = weapon_types[Math.floor(Math.random() * weapon_types.length)];
+        return weapon_card(rarity, type, index);
     }).join("");
 }

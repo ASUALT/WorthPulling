@@ -131,19 +131,19 @@
 .character_card[data-element="geo"]     { --element-glow: #ea9d0f; }
 .character_card[data-element="cryo"]    { --element-glow: #1ec2fd; }
 
-.character_portret {
+.item_portret {
     grid-row: 1;
     grid-column: 1;
     object-fit: cover;
     width: var(--image-size-normal);
 }
-.character_info {
+.item_info {
     display: flex;
     flex-direction: column;
     min-width: 0;
     gap: var(--space-2);
 }
-.character_name {
+.item_name {
     align-self: center;
     background: var(--color-elevated);
     border-radius: var(--border-radius-md);
@@ -179,7 +179,7 @@
     border-radius: 999px;
     width: 25px;
 }
-.character_lvl {
+.item_lvl {
     display: flex;
     align-items: center;
 }
@@ -202,12 +202,10 @@
 .favorite_button:hover {
     color: var(--color-primary);
 }
-.character_card:hover,
-.weapon_card:hover {
+.item_card:hover {
     outline: 2px solid var(--color-active);
 }
-.character_card:active:not(:has(.favorite_button:active, .delete_button:active)),
-.weapon_card:active:not(:has(.favorite_button:active, .delete_button:active, .vielder_picker:active)) {
+.item_card:active:not(:has(.favorite_button:active, .delete_button:active, .vielder_picker:active)) {
     outline: 2px solid var(--color-primary);
 }
 
@@ -229,6 +227,21 @@
 .favorite_button:active,
 .delete_button:active {
     scale: 1.2;
+}
+
+.character_portret {
+    display: block;
+    width: var(--image-size-normal);
+    height: var(--image-size-normal);
+    background-color: var(--color-primary);
+
+    mask: center/contain no-repeat;
+    -webkit-mask: center/contain no-repeat;
+}
+.item_portret--character {
+    scale: 0.9;
+    mask-image: url(/icons/character.svg);
+    -webkit-mask-image: url(/icons/character.svg);
 }
 
 
@@ -258,26 +271,6 @@
 .weapon_card[data-rarity="2"]  { --weapon-glow: #5ee23d; }
 .weapon_card[data-rarity="1"]  { --weapon-glow: #b6b6b6; }
 
-.weapon_portret {
-    grid-row: 1;
-    grid-column: 1;
-    object-fit: cover;
-    width: var(--image-size-normal);
-}
-.weapon_info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    gap: var(--space-2);
-}
-.weapon_name {
-    align-self: center;
-    background: var(--color-elevated);
-    border-radius: var(--border-radius-md);
-    text-align: center;
-    width: 100%;
-    margin-top: 4px;
-}
 .weapon_stats_block {
     grid-column: 1/-1;
     display: flex;
@@ -344,6 +337,62 @@
 }
 
 
+/* Artifact card */
+.artifact_card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-rows: 128px 96px;
+ 
+    outline: 1px solid transparent;
+    overflow: hidden;
+    padding: 5px;
+
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-surface);
+    background-image: radial-gradient(
+        ellipse at 80% 90%, 
+        color-mix(in srgb, var(--artifact-glow) 30%, transparent) 0%,
+        transparent 60%);
+
+    transition: outline var(--transition-fast);
+}
+.artifact_card[data-rarity="5"]  { --artifact-glow: #ffb71d; }
+.artifact_card[data-rarity="4"]  { --artifact-glow: #9047ea; }
+.artifact_card[data-rarity="3"]  { --artifact-glow: #2688ff; }
+.artifact_card[data-rarity="2"]  { --artifact-glow: #5ee23d; }
+.artifact_card[data-rarity="1"]  { --artifact-glow: #b6b6b6; }
+
+.artifact_portret {
+    display: block;
+    width: var(--image-size-normal);
+    height: var(--image-size-normal);
+    background-color: var(--color-primary);
+
+    mask: center/contain no-repeat;
+    -webkit-mask: center/contain no-repeat;
+}
+.artifact_substats_block {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    grid-column: 1 / -1;
+    background-color: var(--color-surface);
+    
+    padding: 5px;
+    margin: -5px;
+}
+.artifact_substats_block>* {
+    display: flex;
+    flex-direction: column;
+}
+.artifact_card .vielder_picker {
+    grid-column: 1 / -1;
+    margin-bottom: -5px;
+
+    padding: 0 5px 5px;
+    margin-inline: -5px;
+    background-color: var(--color-surface);
+}
 
 .icon {
     display: inline-block;    
@@ -418,6 +467,41 @@
     -webkit-mask-image: url(/icons/weapon_types/bow-type.svg);
 }
 
+/* Weapons portrets */
+.weapon_portret {
+    display: block;
+    width: var(--image-size-normal);
+    height: var(--image-size-normal);
+    background-color: var(--color-primary);
+
+    mask: center/contain no-repeat;
+    -webkit-mask: center/contain no-repeat;
+}
+.item_portret--sword {
+    scale: 0.8;
+    mask-image: url(/icons/weapon_types/sword-type.svg);
+    -webkit-mask-image: url(/icons/weapon_types/sword-type.svg);
+}
+.item_portret--claymore {
+    scale: 0.8;
+    mask-image: url(/icons/weapon_types/claymore-type.svg);
+    -webkit-mask-image: url(/icons/weapon_types/claymore-type.svg);
+}
+.item_portret--catalyst {
+    scale: 0.8;
+    mask-image: url(/icons/weapon_types/catalyst-type.svg);
+    -webkit-mask-image: url(/icons/weapon_types/catalyst-type.svg);
+}
+.item_portret--polearm {
+    scale: 0.8;
+    mask-image: url(/icons/weapon_types/polearm-type.svg);
+    -webkit-mask-image: url(/icons/weapon_types/polearm-type.svg);
+}
+.item_portret--bow {
+    scale: 0.8;
+    mask-image: url(/icons/weapon_types/bow-type.svg);
+    -webkit-mask-image: url(/icons/weapon_types/bow-type.svg);
+}
 
 /* Artifacts icons */
 .icon--flower {
@@ -443,6 +527,34 @@
     mask-image: url(/icons/artifact_types/crown-type.svg);
     -webkit-mask-image: url(/icons/artifact_types/crown-type.svg);
 }
+
+/* Artifacts portrets */
+.item_portret--flower {
+    scale: 0.5;
+    mask-image: url(/icons/artifact_types/flower-type.svg);
+    -webkit-mask-image: url(/icons/artifact_types/flower-type.svg);
+}
+.item_portret--feather {
+    scale: 0.5;
+    mask-image: url(/icons/artifact_types/feather-type.svg);
+    -webkit-mask-image: url(/icons/artifact_types/feather-type.svg);
+}
+.item_portret--clock {
+    scale: 0.5;
+    mask-image: url(/icons/artifact_types/clock-type.svg);
+    -webkit-mask-image: url(/icons/artifact_types/clock-type.svg);
+}
+.item_portret--goblet {
+    scale: 0.5;
+    mask-image: url(/icons/artifact_types/goblet-type.svg);
+    -webkit-mask-image: url(/icons/artifact_types/goblet-type.svg);
+}
+.item_portret--crown {
+    scale: 0.5;
+    mask-image: url(/icons/artifact_types/crown-type.svg);
+    -webkit-mask-image: url(/icons/artifact_types/crown-type.svg);
+}
+
 
 
 .icon--star {
